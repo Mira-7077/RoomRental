@@ -1,0 +1,403 @@
+﻿ @*@using Microsoft.AspNetCore.Http
+ @inject IHttpContextAccessor HttpContextAccessor
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <title>@ViewData["Title"] - RoomRental</title>
+     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+     <link rel="stylesheet" href="~/KTMRoomRental.styles.css" asp-append-version="true" />
+ </head>
+ <body>
+     <header>
+         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
+             <div class="container-fluid">
+                 <a class="navbar-brand text-light" asp-area="" asp-controller="Home" asp-action="Index">RoomRental</a>
+                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                         aria-expanded="false" aria-label="Toggle navigation">
+                     <span class="navbar-toggler-icon"></span>
+                 </button>
+
+                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                     <ul class="navbar-nav flex-grow-1">
+                         <li class="nav-item">
+                             <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                         </li>
+                         <li class="nav-item">
+                             <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                         </li>
+                     </ul>
+
+                     <!-- ✅ Dynamic Right Side (Login/Register or Welcome + Logout) -->
+                     <ul class="navbar-nav">
+                         @if (HttpContextAccessor.HttpContext.Session.GetString("UserName") != null)
+                         {
+                             <li class="nav-item">
+                                 <span class="nav-link text-light">
+                                     👋 Welcome, @HttpContextAccessor.HttpContext.Session.GetString("UserName")
+                                 </span>
+                             </li>
+                             <li class="nav-item">
+                                 <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">Logout</a>
+                             </li>
+                         }
+                         else
+                         {
+                             <li class="nav-item">
+                                 <a class="nav-link text-light" asp-controller="Account" asp-action="Login">Login</a>
+                             </li>
+                             <li class="nav-item">
+                                 <a class="nav-link text-light" asp-controller="Account" asp-action="Register">Register</a>
+                             </li>
+                         }
+                     </ul>
+                 </div>
+             </div>
+         </nav>
+     </header>
+
+     <div class="container">
+         <main role="main" class="pb-3">
+             @RenderBody()
+         </main>
+     </div>
+
+     <footer class="border-top footer text-muted">
+         <div class="container">
+             &copy; 2025 - RoomRental - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+         </div>
+     </footer>
+
+     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+     <script src="~/js/site.js" asp-append-version="true"></script>
+     @await RenderSectionAsync("Scripts", required: false)
+ </body>
+ </html>
+
+
+ *@
+
+ @*
+
+ @using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RoomRental</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/KTMRoomRental.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand text-light" asp-area="" asp-controller="Home" asp-action="Index">RoomRental</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        <!-- ✅ Added: My Rooms & Add Room navigation -->
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-controller="Room" asp-action="Index">My Rooms</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-controller="Room" asp-action="Create">Add Room</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+
+                    <!-- ✅ Dynamic Right Side (Login/Register or Welcome + Logout) -->
+                    <ul class="navbar-nav">
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserName") != null)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-light">
+                                    👋 Welcome, @HttpContextAccessor.HttpContext.Session.GetString("UserName")
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - RoomRental - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+ *@
+
+
+
+
+
+
+
+
+ @*
+
+ @using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var role = HttpContextAccessor.HttpContext.Session.GetString("UserRole");
+    var username = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RoomRental</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">RoomRental</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        <!-- ⭐ LANDLORD MENU -->
+                        @if (role == "Landlord")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Room" asp-action="Index">My Rooms</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Room" asp-action="Create">Add Room</a>
+                            </li>
+                        }
+
+                        <!-- ⭐ TENANT MENU -->
+                        @if (role == "Tenant")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Room" asp-action="Browse">Browse Rooms</a>
+                            </li>
+                        }
+
+                        <!-- ⭐ ADMIN MENU -->
+                        @if (role == "Admin")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Admin" asp-action="Index">Admin Dashboard</a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    <!-- ⭐ RIGHT SIDE: LOGIN / LOGOUT -->
+                    <ul class="navbar-nav">
+                        @if (username != null)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-light">👋 Welcome, @username</span>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", false)
+
+</body>
+</html>
+*@
+
+
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var role = HttpContextAccessor.HttpContext.Session.GetString("UserRole");
+    var username = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RoomRental</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- ⭐ ADD LEAFLET MAP (NEW LINES) ⭐ -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">RoomRental</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        <!-- ⭐ LANDLORD MENU -->
+                        @if (role == "Landlord")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Room" asp-action="Index">My Rooms</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Room" asp-action="Create">Add Room</a>
+                            </li>
+                        }
+
+                        <!-- ⭐ TENANT MENU -->
+                        @if (role == "Tenant")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Room" asp-action="Browse">Browse Rooms</a>
+                            </li>
+                        }
+
+                        <!-- ⭐ ADMIN MENU -->
+                        @if (role == "Admin")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Admin" asp-action="Index">Admin Dashboard</a>
+                            </li>
+                        }
+
+                    </ul>
+
+                    <!-- ⭐ RIGHT SIDE: LOGIN / LOGOUT -->
+                    <ul class="navbar-nav">
+                        @if (username != null)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-light">👋 Welcome, @username</span>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-light" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", false)
+
+</body>
+</html>

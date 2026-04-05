@@ -1,0 +1,39 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<h2>Welcome, @ViewBag.UserName (Admin)</h2>
+
+
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, @ViewBag.UserName!</p>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow p-3">
+                <h4>Manage Users</h4>
+                <a href="#" class="btn btn-primary">View All Users</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow p-3">
+                <h4>Manage Rooms</h4>
+                <a href="#" class="btn btn-primary">View All Rooms</a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow p-3">
+                <h4>Reports</h4>
+                <a href="#" class="btn btn-primary">View Reports</a>
+            </div>
+        </div>
+    </div>
+</div>

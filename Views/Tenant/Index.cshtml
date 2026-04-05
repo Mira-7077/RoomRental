@@ -1,0 +1,33 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+<h2>Welcome, @ViewBag.UserName (Tenant)</h2>
+
+
+@{
+    ViewData["Title"] = "Tenant Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Tenant Dashboard</h2>
+    <p>Welcome, @ViewBag.UserName!</p>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card text-center shadow p-3">
+                <h4>Find Rooms</h4>
+                <a asp-controller="Room" asp-action="Browse" class="btn btn-success">Browse Rooms</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-center shadow p-3">
+                <h4>Saved Rooms</h4>
+                <a asp-controller="Room" asp-action="Saved" class="btn btn-primary">View Saved</a>
+            </div>
+        </div>
+    </div>
+</div>

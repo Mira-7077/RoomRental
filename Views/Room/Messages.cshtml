@@ -1,0 +1,63 @@
+﻿
+
+
+ @model List<KTMRoomRental.Models.MessageViewModel>
+
+<div class="container mt-4">
+    <h2>Messages from Tenants</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Tenant</th>
+                <th>Room</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var msg in Model)
+            {
+                <tr>
+                    <td>@msg.TenantName</td>
+                    <td>@msg.RoomTitle</td>
+                    <td>@msg.Message</td>
+                    <td>@msg.Status</td>
+                    <td>
+                        @*<a asp-controller="Message"
+                           asp-action="Chat"
+                           asp-route-roomId="@msg.RoomId"
+                           asp-route-user2="@msg.TenantId"
+                           class="btn btn-primary btn-sm">
+                            💬 Chat
+                        </a>*@
+
+                        <a asp-controller="Message"
+                           asp-action="Chat"
+                           asp-route-roomId="@msg.RoomId"
+                           asp-route-user2="@msg.TenantId"
+                           class="btn btn-primary btn-sm">
+                            💬 Chat
+                        </a>
+
+                        <a asp-action="UpdateStatus"
+                           asp-route-bookingId="@msg.BookingId"
+                           asp-route-status="Accepted"
+                           class="btn btn-success btn-sm">
+                            Accept
+                        </a>
+
+                        <a asp-action="UpdateStatus"
+                           asp-route-bookingId="@msg.BookingId"
+                           asp-route-status="Rejected"
+                           class="btn btn-danger btn-sm">
+                            Reject
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

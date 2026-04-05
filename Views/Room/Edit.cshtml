@@ -1,0 +1,131 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+
+@model KTMRoomRental.Models.Room
+
+@{
+    ViewData["Title"] = "Edit Room";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Edit Room</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-warning">
+            <ul>
+                @foreach (var kv in ViewData.ModelState.Values)
+                {
+                    foreach (var err in kv.Errors)
+                    {
+                        <li>@err.ErrorMessage</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="RoomId" />
+
+        <!-- ⭐ TITLE -->
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" placeholder="Enter room title" required />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <!-- ⭐ LOCATION -->
+        <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input asp-for="Location" class="form-control" placeholder="Enter location" required />
+            <span asp-validation-for="Location" class="text-danger"></span>
+        </div>
+
+        <!-- ⭐ CATEGORY -->
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="Category" class="form-select" required>
+                <option value="">-- Select Category --</option>
+                <option selected="@(Model.Category == "Single")">Single</option>
+                <option selected="@(Model.Category == "Double")">Double</option>
+                <option selected="@(Model.Category == "Group")">Group</option>
+                <option selected="@(Model.Category == "Shared")">Shared</option>
+            </select>
+            <span asp-validation-for="Category" class="text-danger"></span>
+        </div>
+
+        <!-- ⭐ DESCRIPTION -->
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="4"
+                      placeholder="Enter room description..."></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <!-- ⭐ LATITUDE -->
+        <div class="mb-3">
+            <label class="form-label">Latitude</label>
+            <input asp-for="Latitude" class="form-control" placeholder="27.7172" />
+            <small class="text-muted">Optional — used for Google Maps</small>
+        </div>
+
+        <!-- ⭐ LONGITUDE -->
+        <div class="mb-3">
+            <label class="form-label">Longitude</label>
+            <input asp-for="Longitude" class="form-control" placeholder="85.3240" />
+            <small class="text-muted">Optional — used for Google Maps</small>
+        </div>
+
+        <!-- ⭐ RENT -->
+        <div class="mb-3">
+            <label class="form-label">Rent (in NPR)</label>
+            <input asp-for="Rent" class="form-control" type="number" min="0" placeholder="Enter rent amount" required />
+            <span asp-validation-for="Rent" class="text-danger"></span>
+        </div>
+
+        <!-- ⭐ CURRENT IMAGE -->
+        <div class="mb-3">
+            <label class="form-label">Current Image</label>
+            <div>
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="@Model.ImagePath" alt="@Model.Title" class="img-fluid rounded mb-2" style="max-width:300px;" />
+                }
+                else
+                {
+                    <p class="text-muted">No image uploaded yet.</p>
+                }
+            </div>
+        </div>
+
+        <!-- ⭐ REPLACE IMAGE -->
+        <div class="mb-3">
+            <label class="form-label">Replace Image (optional)</label>
+            <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+            <small class="form-text text-muted">If you want to replace the existing image, choose a new file.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

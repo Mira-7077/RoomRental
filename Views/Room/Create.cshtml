@@ -1,0 +1,123 @@
+﻿
+
+
+@model KTMRoomRental.Models.Room
+
+@{
+    ViewData["Title"] = "Add New Room";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Add New Room</h2>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input asp-for="Title" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input asp-for="Location" id="Location" class="form-control" required />
+            <small class="text-muted">Type area name (example: Baneshwor, Koteshwor, Boudha)</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="Category" class="form-select" required>
+                <option value="">-- Select Category --</option>
+                <option>Single</option>
+                <option>Double</option>
+                <option>Group</option>
+                <option>Shared</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        </div>
+
+        
+        <input asp-for="Latitude" id="Latitude" type="hidden" />
+        <input asp-for="Longitude" id="Longitude" type="hidden" />
+
+        <!-- Map -->
+        <div class="mb-3">
+            <label class="form-label">Pick exact location on map</label>
+            <div id="map" style="height: 250px; border-radius: 10px;"></div>
+            <small class="text-muted">Click on the map to set location.</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Rent (in NPR)</label>
+            <input asp-for="Rent" class="form-control" type="number" min="0" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Room Image</label>
+            <input type="file" name="ImageFile" class="form-control" accept="image/*" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Add Room</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+
+        // Default map position (Kathmandu)
+        var map = L.map('map').setView([27.7172, 85.3240], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+        }).addTo(map);
+
+        var marker;
+
+        // CLICK ON MAP → SET LAT & LNG
+        map.on('click', function (e) {
+            var lat = e.latlng.lat.toFixed(6);
+            var lng = e.latlng.lng.toFixed(6);
+
+            document.getElementById("Latitude").value = lat;
+            document.getElementById("Longitude").value = lng;
+
+            if (marker) map.removeLayer(marker);
+            marker = L.marker([lat, lng]).addTo(map);
+        });
+
+        // WHEN USER TYPES LOCATION → SEARCH & MOVE MAP
+        document.getElementById("Location").addEventListener("blur", function () {
+
+            var location = this.value.trim();
+            if (location === "") return;
+
+            // ⭐ Improved: Nepal-only search for better accuracy
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&countrycodes=np&q=${location}`)
+                .then(res => res.json())
+                .then(data => {
+
+                    if (data.length > 0) {
+
+                        var lat = parseFloat(data[0].lat);
+                        var lon = parseFloat(data[0].lon);
+
+                        
+                        map.setView([lat, lon], 17);
+
+                        if (marker) map.removeLayer(marker);
+                        marker = L.marker([lat, lon]).addTo(map);
+
+                        document.getElementById("Latitude").value = lat.toFixed(6);
+                        document.getElementById("Longitude").value = lon.toFixed(6);
+                    }
+                    else {
+                        alert("Location not found. Try: 'New Baneshwor, Kathmandu' or 'Old Baneshwor'.");
+                    }
+                });
+        });
+
+    </script>
+}
